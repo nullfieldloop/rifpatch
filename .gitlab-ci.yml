@@ -16,8 +16,8 @@ build-and-verify:
     - curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip
     - unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
     - mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
-    - (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses > /dev/null
-    - "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.1.0" > /dev/null
+    - '(yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses > /dev/null'
+    - '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.1.0" > /dev/null'
   script:
     - ./gradlew :patches:buildAndroid :patches:checkStringResources :patches:generatePatchesList --no-daemon
     - ./gradlew :extensions:redditisfun:test :extensions:shared:library:test --no-daemon
