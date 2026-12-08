@@ -88,8 +88,6 @@ export GITHUB_TOKEN="$(gh auth token)"
 RIF_FREE_APK=test/apks/rif-free-5.6.22.apk ./gradlew :patches:test --no-daemon
 ```
 
-See [plan.md](plan.md) for the full architecture, priority list, and 4-tier test plan.
-
 ## License & Attribution
 
 Licensed under the **GNU General Public License v3.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
