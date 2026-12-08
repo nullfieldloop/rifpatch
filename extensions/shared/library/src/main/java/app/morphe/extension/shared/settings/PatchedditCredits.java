@@ -50,7 +50,7 @@ final class PatchedditCredits {
     private PatchedditCredits() {}
 
     static List<Contributor> contributors() throws IOException {
-        return contributors(new URL("https://api.github.com/repos/nullfieldloop/rifpatch/contributors"));
+        return contributors(new URL("https://gitlab.com/api/v4/projects/nullfieldloop%2Frifpatch/repository/contributors"));
     }
 
     static List<Contributor> contributors(URL endpoint) throws IOException {
