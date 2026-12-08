@@ -875,6 +875,79 @@
       ]
     },
     {
+      "name": "Security hardening",
+      "description": "Strips ad SDK manifest entries, disables backups and exported settings migration by default, and enforces HTTPS-first.",
+      "default": true,
+      "category": "Feed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.andrewshu.android.reddit",
+          "name": "rif is fun",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.6.22",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "com.andrewshu.android.redditdonation",
+          "name": "rif is fun golden platinum",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.6.22",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "allow-backup",
+          "title": "Allow Android backups",
+          "description": "Keep android:allowBackup enabled. Disabled by default to protect local tokens and history.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "export-settings-migration",
+          "title": "Export settings migration provider",
+          "description": "Keep SettingsMigrationProvider exported for Free-to-Platinum migration. Disabled by default.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "https-first",
+          "title": "HTTPS-first",
+          "description": "Disable cleartext HTTP in network_security_config and upgrade http:// links to https://.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Spoof client",
       "description": "Restores saved OAuth options from before 2.3.0. Includes Reddit API fixes. Launch the updated app once to save these values in its API settings before deselecting this patch.",
       "default": false,

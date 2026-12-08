@@ -13,6 +13,7 @@ import java.util.List;
 import app.morphe.extension.redditisfun.ImgurAlbumsPatch;
 import app.morphe.extension.redditisfun.RedgifsApiPatch;
 import app.morphe.extension.redditisfun.privacy.AnonymousBrowsing;
+import app.morphe.extension.redditisfun.privacy.HttpsFirstInterceptor;
 import app.morphe.extension.shared.fixes.api.FailedGalleryMetadataPatch;
 import app.morphe.extension.shared.fixes.api.RedditInfoResponsePatch;
 import app.morphe.extension.shared.fixes.comments.MoreChildrenResponsePatch;
@@ -32,6 +33,7 @@ public final class OkHttpRequestHook extends BaseOkHttpRequestHook {
     @Override
     protected List<Interceptor> getInterceptors() {
         return Arrays.asList(
+                new HttpsFirstInterceptor(),
                 new AnonymousBrowsing(),
                 new EscapedUrlsPatch(),
                 new FailedGalleryMetadataPatch(),

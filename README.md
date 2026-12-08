@@ -32,6 +32,7 @@ Morphe patch bundle dedicated to **RIF is fun 5.6.22** (`com.andrewshu.android.r
 - **Fix broken markdown links** *(default: on)* — Repairs malformed `r/` and `u/` links while preserving code blocks and ordinary links.
 
 ### Navigation, Posting & UX
+- **Security hardening** *(default: on)* — Strips legacy ad SDK manifest permissions/providers (`AD_ID`, AppLovin, Google Mobile Ads), disables `android:allowBackup` and exported `SettingsMigrationProvider` by default (both re-enableable via patch options), and enforces **HTTPS-first** (`cleartextTrafficPermitted="false"` + automatic `http://` → `https://` upgrade for OkHttp and WebView).
 - **Anonymous browsing** *(default: on, toggle off by default)* — Adds an **Anonymous browsing** toggle in the 3-dots menu and Morphe Settings that browses using a userless Reddit OAuth session (no account, cookies, write actions, or local visited-subreddit/history saves), plus a **Search subreddits** option directly under **Search posts** with a persisted **include NSFW results** toggle and a full-screen RIF-styled results page (**RELEVANCE** / **SUBSCRIBERS**).
 - **Fix random subreddit** *(default: on)* — Restores `r/random` and `r/randnsfw` via RedditRand (`nsfw=1` / `nsfw=0`) or Reddit search.
 - **Post to profile** *(default: on, silent)* — Adds account-aware profile destinations to Submit and the own-profile menu.
