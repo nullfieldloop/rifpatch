@@ -31,39 +31,38 @@ vulnerability-scan:
     expire_in: 30 days
     when: always
 
-# Temporarily disabled until GitHub Packages read:packages token is configured in CI variables.
-# build-and-verify:
-#   stage: build
-#   image: eclipse-temurin:17-jdk
-#   before_script:
-#     - apt-get update -qq && apt-get install -y -qq unzip curl > /dev/null
-#     - export ANDROID_HOME="$CI_PROJECT_DIR/.android-sdk"
-#     - export ANDROID_SDK_ROOT="$ANDROID_HOME"
-#     - mkdir -p "$ANDROID_HOME/cmdline-tools"
-#     - curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip
-#     - unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
-#     - mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
-#     - '(yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses > /dev/null'
-#     - '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.1.0" > /dev/null'
-#   script:
-#     - ./gradlew :patches:buildAndroid :patches:checkStringResources :patches:generatePatchesList --no-daemon
-#     - ./gradlew :extensions:redditisfun:test :extensions:shared:library:test --no-daemon
-#   artifacts:
-#     paths:
-#       - patches/build/libs/*.mpp
-#       - patches-list.json
-#     expire_in: 30 days
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == "main"'
-#     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-#     - if: '$CI_COMMIT_TAG =~ /^v/'
+build-and-verify:
+  stage: build
+  image: eclipse-temurin:17-jdk
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq unzip curl > /dev/null
+    - export ANDROID_HOME="$CI_PROJECT_DIR/.android-sdk"
+    - export ANDROID_SDK_ROOT="$ANDROID_HOME"
+    - mkdir -p "$ANDROID_HOME/cmdline-tools"
+    - curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip
+    - unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
+    - mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+    - '(yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses > /dev/null'
+    - '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.1.0" > /dev/null'
+  script:
+    - ./gradlew :patches:buildAndroid :patches:checkStringResources :patches:generatePatchesList --no-daemon
+    - ./gradlew :extensions:redditisfun:test :extensions:shared:library:test --no-daemon
+  artifacts:
+    paths:
+      - patches/build/libs/*.mpp
+      - patches-list.json
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG =~ /^v/'
 
 publish-release:
   stage: release
   image: registry.gitlab.com/gitlab-org/release-cli:latest
-  # needs:
-  #   - job: build-and-verify
-  #     artifacts: true
+  needs:
+    - job: build-and-verify
+      artifacts: true
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v/'
   script:
