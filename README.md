@@ -88,6 +88,13 @@ export GITHUB_TOKEN="$(gh auth token)"
 RIF_FREE_APK=test/apks/rif-free-5.6.22.apk ./gradlew :patches:test --no-daemon
 ```
 
+## Repositories & Issues
+
+- **Primary Repository (GitHub):** https://github.com/nullfieldloop/rifpatch
+- **Mirror (GitLab):** https://gitlab.com/nullfieldloop/rifpatch *(automatically mirrored from GitHub)*
+
+Please raise all bug reports, feature requests, and pull requests on **GitHub only**: https://github.com/nullfieldloop/rifpatch/issues
+
 ## License & Attribution
 
 Licensed under the **GNU General Public License v3.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
