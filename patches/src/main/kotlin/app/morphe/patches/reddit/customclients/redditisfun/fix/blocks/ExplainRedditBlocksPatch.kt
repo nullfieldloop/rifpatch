@@ -15,8 +15,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.reddit.customclients.AppCompatibility
 import app.morphe.patches.reddit.customclients.ExtensionPatches
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import app.morphe.patches.reddit.customclients.redditisfun.rifFeatureResources
 import app.morphe.patches.reddit.customclients.wrapMorpheHook
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -34,9 +33,9 @@ val explainRedditBlocksPatch = patch(
     compatibleWith(*AppCompatibility.RedditIsFun)
     dependsOn(ExtensionPatches.RIF, rifFeatureResources)
     execute {
-        val free = resolveRifNativeSku(buildList { classDefForEach(::add) }) == RifNativeSku.FREE
-        val prefix = if (free) "Lh3/" else "Li3/"
-        val feed = if (free) "Lb5/y0;" else "Lc5/y0;"
+        requireRifFree(buildList { classDefForEach(::add) })
+        val prefix = "Lh3/"
+        val feed = "Lb5/y0;"
         val base = mutableClassDefBy("${prefix}c;")
         val response = base.methods.single {
             it.returnType == "Ljava/lang/Object;" && it.parameterTypes.size == 4 &&
@@ -85,7 +84,7 @@ val explainRedditBlocksPatch = patch(
         })
         // Replace only feed error presentation; other error screens stay native.
         val error = Fingerprint(
-            definingClass = if (free) "Le5/n;" else "Lf5/n;",
+            definingClass = "Le5/n;",
             parameters = listOf("Lo0/c;"), returnType = "V",
             strings = listOf("private", "quarantined", "banned"),
         )

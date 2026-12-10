@@ -18,8 +18,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutab
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -227,8 +226,8 @@ internal val rifModelFeedFilterPatch = patch(default = false) {
         """.trimIndent())
 
         // Both normal flattening and the "more children" loader call j0 before publishing rows.
-        val platinum = resolveRifNativeSku(buildList { classDefForEach(::add) }) == RifNativeSku.PLATINUM
-        val comments = mutableClassDefBy(if (platinum) "Lo2/r;" else "Ln2/r;")
+        requireRifFree(buildList { classDefForEach(::add) })
+        val comments = mutableClassDefBy("Ln2/r;")
         val prepare = comments.method("j0", "V", LIST, STRING, CONTEXT)
         val code = prepare.implementation!!.instructions
         val nativeCollapse = code.withIndex().first { (_, insn) ->
@@ -252,9 +251,9 @@ internal val rifModelFeedFilterPatch = patch(default = false) {
         """.trimIndent(), ExternalLabel("native_collapse", nativeCollapse.value),
             ExternalLabel("skip_collapse", code[skipCollapse.target.location.index]))
         val model = classDefBy(RIF_COMMENT)
-        val hasMore = model.methods.single { it.name == (if (platinum) "K0" else "I0") && it.matches("Z") }
-        val hasContinuation = model.methods.single { it.name == (if (platinum) "A0" else "x0") && it.matches("Z") }
-        val parent = model.methods.single { it.name == (if (platinum) "F" else "K") && it.matches(STRING) }
+        val hasMore = model.methods.single { it.name == "I0" && it.matches("Z") }
+        val hasContinuation = model.methods.single { it.name == "x0" && it.matches("Z") }
+        val parent = model.methods.single { it.name == "K" && it.matches(STRING) }
         val linkMore = "morpheLinkMoreComments"
         comments.addFilterMethod(linkMore, listOf(LIST), "V", 7, """
             if-eqz p0, :done

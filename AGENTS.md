@@ -11,7 +11,7 @@
    - Apply area/type labels only (`epic`, `enhancement`, `bug`, `security`, `patches`, `extensions`, `testing`).
 
 ## 2. Scope, License & Security Guardrails
-1. **Target**: RIF is fun `5.6.22` (`com.andrewshu.android.reddit` / `com.andrewshu.android.redditdonation`, `versionCode 4622`) compatible with Morphe Manager `v2.10.2+` and `morphe-desktop` CLI.
+1. **Target**: RIF is fun `5.6.22` free app only (`com.andrewshu.android.reddit`, `versionCode 4622`; Golden Platinum support lives in a separate private repository) compatible with Morphe Manager `v2.10.2+` and `morphe-desktop` CLI.
 2. **License & Attribution**: Keep GPLv3 (`LICENSE`) and `NOTICE` (including the user-facing Patcheddit attribution notice). Do not use "Patcheddit" as the project name.
 3. **Secrets & Artifacts**: Never commit APKs, `.mpp` bundles, keystores, tokens, or internal scratch/plan files.
 4. **Privacy & UX Defaults**:

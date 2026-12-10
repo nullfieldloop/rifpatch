@@ -2,7 +2,7 @@
 
 # rifpatch
 
-Morphe patch bundle dedicated to **RIF is fun 5.6.22** (`com.andrewshu.android.reddit` and `com.andrewshu.android.redditdonation`).
+Morphe patch bundle dedicated to **RIF is fun 5.6.22** (`com.andrewshu.android.reddit`). The paid Golden Platinum app (`com.andrewshu.android.redditdonation`) isn't supported.
 
 [![CI](https://github.com/nullfieldloop/rifpatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nullfieldloop/rifpatch/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/nullfieldloop/rifpatch?sort=semver)](https://github.com/nullfieldloop/rifpatch/releases/latest)
@@ -14,7 +14,7 @@ Morphe patch bundle dedicated to **RIF is fun 5.6.22** (`com.andrewshu.android.r
 
 | Component | Version |
 | --- | --- |
-| **RIF is fun (Free / Platinum)** | `5.6.22` (`versionCode 4622`) |
+| **RIF is fun (free)** | `5.6.22` (`versionCode 4622`) |
 | **Morphe Manager** | `v2.10.2`+ |
 | **Morphe CLI (`morphe-desktop`)** | `v2.6.4-dev.1`+ (JDK 21) |
 
@@ -27,7 +27,7 @@ Morphe patch bundle dedicated to **RIF is fun 5.6.22** (`com.andrewshu.android.r
 - **Explain Reddit blocks** *(default: on, silent)* — Explains recognized signed-in feed blocks without altering requests or other API errors.
 
 ### Ads, Media & Links
-- **Block ads** *(default: on)* — Prevents native ad slots and feed, banner, and image-album ad loading (with Platinum ad-slot safeguard).
+- **Block ads** *(default: on)* — Prevents native ad slots and feed, banner, and image-album ad loading.
 - **Fake reddit premium** *(default: on)* — Unlocks pro features without ads.
 - **Inline media** *(default: on)* — Renders images, albums, animated GIFs, and videos inline in comments and text posts (`preview.redd.it`, `i.redd.it`, `v.redd.it`, Giphy, Imgur, Redgifs, Tenor) with tap-to-toggle auto-hiding video controls. Defaults to **autoplay off** and **bare media URLs hidden** (both toggleable in Morphe Settings → Media).
 - **Fix Redgifs API** *(default: on)* — Restores native Redgifs playback and handles unavailable videos cleanly.
@@ -102,6 +102,7 @@ RIF_FREE_APK=test/apks/rif-free-5.6.22.apk ./gradlew :patches:test --no-daemon
 
 ## Changelog
 
+- **Unreleased:** Dropped RIF is fun Golden Platinum support; rifpatch now targets only the free app.
 - **v1.0.1:** The About screen's update check now reads GitHub Releases (it always failed before). The Credits contributors list loads from GitHub. Bundle and About links point to the primary GitHub repository. The release workflow checks that the tag matches the project version.
 - **v1.0.0:** First stable release for RIF is fun 5.6.22.
 

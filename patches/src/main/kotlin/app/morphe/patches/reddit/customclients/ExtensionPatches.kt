@@ -8,7 +8,6 @@ package app.morphe.patches.reddit.customclients
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.customclients.http.httpClientExtensionPatch
-import app.morphe.patches.reddit.customclients.redditisfun.fix.platinum.platinumAdSlotSafeguardPatch
 
 object ExtensionPatches {
     private fun httpHook(client: ThingMetadataClient, extensionName: String, vararg hookedClasses: String): Patch =
@@ -16,7 +15,6 @@ object ExtensionPatches {
 
     internal val RIF: Patch = patch(default = false) {
         dependsOn(
-            platinumAdSlotSafeguardPatch,
             httpHook(
                 ThingMetadataClient.RIF,
                 "redditisfun",

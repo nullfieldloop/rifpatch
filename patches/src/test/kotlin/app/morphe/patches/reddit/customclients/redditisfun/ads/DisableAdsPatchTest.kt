@@ -111,10 +111,9 @@ class DisableAdsPatchTest {
     }
 
     @Test
-    fun validatesAndPreservesStockFreeImplementationsAndExcludesPlatinum() {
+    fun validatesAndPreservesStockFreeImplementations() {
         val free = System.getenv("RIF_FREE_APK")
-        val paid = System.getenv("RIF_PLATINUM_APK")
-        assumeTrue("Set RIF_FREE_APK and RIF_PLATINUM_APK to the stock RIF 5.6.22 APKs", free != null && paid != null)
+        assumeTrue("Set RIF_FREE_APK to the stock RIF 5.6.22 APK", free != null)
         fun definitions(path: String): List<ClassDef> {
             val dex = DexFileFactory.loadDexContainer(File(path), null)
             return dex.dexEntryNames.flatMap { checkNotNull(dex.getEntry(it)).dexFile.classes }
@@ -145,7 +144,6 @@ class DisableAdsPatchTest {
             if (original.sameAdsMethod(targets.albumAdapterFactory)) assertSame(adapter, result)
         }
         assertEquals(listOf(AppCompatibility.RedditIsFunFree), disableAdsPatch.compatibility)
-        assertFailsWith<IllegalArgumentException> { resolveRifAdsTargets(definitions(checkNotNull(paid))) }
     }
 
     private fun fixture(): List<MutableClass> {

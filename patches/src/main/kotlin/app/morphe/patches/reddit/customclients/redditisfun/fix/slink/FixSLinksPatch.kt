@@ -62,15 +62,10 @@ internal val fixSLinksPatch = fixSLinksPatch(ExtensionPatches.RIF) {
                 return-void
             """)
         }
-        val freeRouter = Fingerprint(definingClass = "Ll3/g;", name = "q", returnType = "V",
+        val router = Fingerprint(definingClass = "Ll3/g;", name = "q", returnType = "V",
             parameters = listOf(STRING, STRING, "Ln3/d;", STRING, STRING, "Z",
                 "Lcom/andrewshu/android/reddit/ads/WhitelistStatus;",
                 FRAGMENTS, CONTEXT, "Lu1/b;"))
-        val platinumRouter = Fingerprint(definingClass = "Lm3/g;", name = "q", returnType = "V",
-            parameters = listOf(STRING, STRING, "Lo3/d;", STRING, STRING, "Z", "Lt1/f;",
-                FRAGMENTS, CONTEXT, "Lv1/b;"))
-        val router = listOf(freeRouter, platinumRouter).single { it.matchOrNull() != null }
-        val free = router === freeRouter
         wrapMorpheHook(router.classDef, router.method, before = """
             invoke-static/range {p0 .. p9}, $MEDIA->openRouter($STRING$STRING$OBJECT$STRING${STRING}Z$OBJECT$OBJECT$CONTEXT$OBJECT)Z
             move-result v0
@@ -108,7 +103,7 @@ internal val fixSLinksPatch = fixSLinksPatch(ExtensionPatches.RIF) {
         }
 
         // Stock WebView client calls the Reddit classifier directly rather than router q().
-        val webClient = if (free) "Lv1/z;" else "Lw1/z;"
+        val webClient = "Lv1/z;"
         Fingerprint(
             definingClass = webClient,
             name = "shouldOverrideUrlLoading",
@@ -128,7 +123,7 @@ internal val fixSLinksPatch = fixSLinksPatch(ExtensionPatches.RIF) {
                 return v0
             """, ExternalLabel("original", getInstruction(0)))
         }
-        val preferences = if (free) "Lk4/v;" else "Ll4/v;"
+        val preferences = "Lk4/v;"
         bindShareLinkAccessToken("""
             invoke-static {}, $preferences->C()$preferences
             move-result-object v0

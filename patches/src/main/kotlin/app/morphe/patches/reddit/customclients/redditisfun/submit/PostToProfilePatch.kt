@@ -18,8 +18,7 @@ import app.morphe.patches.all.misc.PatchCategory
 import app.morphe.patches.reddit.customclients.AppCompatibility
 import app.morphe.patches.reddit.customclients.ExtensionPatches
 import app.morphe.patches.reddit.customclients.morpheBytecodePatch
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import app.morphe.patches.reddit.customclients.redditisfun.rifFeatureResources
 import app.morphe.patches.reddit.customclients.wrapMorpheHook
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -85,7 +84,8 @@ val postToProfilePatch = morpheBytecodePatch(
     })
     execute {
         val definitions = buildList { classDefForEach(::add) }
-        val prefs = if (resolveRifNativeSku(definitions) == RifNativeSku.FREE) "Lk4/v;" else "Ll4/v;"
+        requireRifFree(definitions)
+        val prefs = "Lk4/v;"
         Fingerprint(definingClass = prefs, name = "q0", parameters = emptyList(),
             returnType = "Ljava/lang/String;").method
         Fingerprint(definingClass = HOOK, name = "currentUsername").method.addInstructions(0, """

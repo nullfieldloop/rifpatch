@@ -16,8 +16,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.PatchCategory
 import app.morphe.patches.reddit.customclients.AppCompatibility
 import app.morphe.patches.reddit.customclients.YOUTUBE_PLAYER_ACTIVITY_DESCRIPTOR
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import app.morphe.patches.reddit.customclients.youtubePlayerPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -33,10 +32,10 @@ val fixRifYouTubePlaybackPatch = patch(
 
     execute {
         val definitions = buildList { classDefForEach(::add) }
-        val (owner, whitelist, source) = when (resolveRifNativeSku(definitions)) {
-            RifNativeSku.FREE -> Triple("Ll3/g;", "Lcom/andrewshu/android/reddit/ads/WhitelistStatus;", "Lu1/b;")
-            RifNativeSku.PLATINUM -> Triple("Lm3/g;", "Lt1/f;", "Lv1/b;")
-        }
+        requireRifFree(definitions)
+        val owner = "Ll3/g;"
+        val whitelist = "Lcom/andrewshu/android/reddit/ads/WhitelistStatus;"
+        val source = "Lu1/b;"
         val dispatcher = Fingerprint(
             definingClass = owner,
             name = "r",

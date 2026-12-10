@@ -25,24 +25,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -97,24 +79,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": [
@@ -153,24 +117,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -239,24 +185,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -270,24 +198,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -329,24 +239,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -360,24 +252,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -419,24 +293,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -450,24 +306,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -509,24 +347,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -540,24 +360,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -599,24 +401,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -630,24 +414,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -689,24 +455,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -720,24 +468,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -779,24 +509,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -810,24 +522,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
@@ -897,24 +591,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": [
@@ -970,24 +646,6 @@
               "description": null
             }
           ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
         }
       ],
       "options": []
@@ -1001,24 +659,6 @@
         {
           "packageName": "com.andrewshu.android.reddit",
           "name": "rif is fun",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "5.6.22",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        },
-        {
-          "packageName": "com.andrewshu.android.redditdonation",
-          "name": "rif is fun golden platinum",
           "description": null,
           "apkFileType": null,
           "appIconColor": null,
