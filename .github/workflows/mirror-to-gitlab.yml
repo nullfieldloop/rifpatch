@@ -18,6 +18,8 @@ permissions:
 
 jobs:
   mirror:
+    # Dependabot-triggered runs don't receive repository secrets; the next push mirrors its branches.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Mirror all branches and tags to GitLab
