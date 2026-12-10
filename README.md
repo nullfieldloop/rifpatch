@@ -102,8 +102,7 @@ RIF_FREE_APK=test/apks/rif-free-5.6.22.apk ./gradlew :patches:test --no-daemon
 
 ## Changelog
 
-- **Unreleased:** Dropped RIF is fun Golden Platinum support; rifpatch now targets only the free app.
-- **v1.0.1:** The About screen's update check now reads GitHub Releases (it always failed before). The Credits contributors list loads from GitHub. Bundle and About links point to the primary GitHub repository. The release workflow checks that the tag matches the project version.
+- **v1.0.1:** Targets only the free RIF is fun app; Golden Platinum support was dropped. The About screen's update check now reads GitHub Releases (it always failed before). The Credits contributors list loads from GitHub. Bundle and About links point to the primary GitHub repository. The release workflow checks that the tag matches the project version.
 - **v1.0.0:** First stable release for RIF is fun 5.6.22.
 
 ## Contributing & Security
