@@ -2,7 +2,7 @@
 
 This document tracks every runtime, Gradle plugin, direct library dependency, and CI container image used by **rifpatch** so components can be rapidly audited for CVEs and supply-chain advisories.
 
-> **CI Enforcement:** `scripts/check_components.py` runs in GitLab CI (`check-components`) and fails if `gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`, `settings.gradle.kts`, or `.gitlab-ci.yml` drift from this file.
+> **CI Enforcement:** `scripts/check_components.py` runs in GitHub Actions CI and in manual GitLab pipelines (`check-components`) and fails if `gradle/libs.versions.toml`, `gradle/wrapper/gradle-wrapper.properties`, `settings.gradle.kts`, or `.gitlab-ci.yml` drift from this file.
 
 ## Build Toolchains & Plugins
 
@@ -42,6 +42,7 @@ This document tracks every runtime, Gradle plugin, direct library dependency, an
 | `python:3.12-alpine` | `check-components` inventory drift check |
 | `aquasec/trivy:latest` | `vulnerability-scan` CVE & dependency scanner |
 | `eclipse-temurin:17-jdk` | `build-and-verify` Gradle & Android SDK build |
+| `registry.gitlab.com/gitlab-org/release-cli:latest` | `gitlab-release` creates the GitLab Release (triggered by `release.yml`) |
 
 ## Local Vulnerability Audit
 
