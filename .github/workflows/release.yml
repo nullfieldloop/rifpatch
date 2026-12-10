@@ -46,4 +46,27 @@ jobs:
           if [[ "$TAG" == *-* ]]; then
             ARGS+=(--prerelease)
           fi
-          gh release create "$TAG" patches/build/libs/*.mpp patches-list.json "${ARGS[@]}"
+          gh release create "$TAG" "patches/build/libs/patches-${TAG#v}.mpp" patches-list.json "${ARGS[@]}"
+      - name: Publish matching GitLab Release
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          API="https://gitlab.com/api/v4/projects/nullfieldloop%2Frifpatch"
+          PKG="${API}/packages/generic/rifpatch/${VERSION}"
+          MPP="patches/build/libs/patches-${VERSION}.mpp"
+          NAME="$(basename "$MPP")"
+          curl -fsS -H "PRIVATE-TOKEN: ${GITLAB_TOKEN}" --upload-file "$MPP" "${PKG}/${NAME}"
+          curl -fsS -H "PRIVATE-TOKEN: ${GITLAB_TOKEN}" --upload-file patches-list.json "${PKG}/patches-list.json"
+          jq -n --arg tag "$TAG" --arg ref "$GITHUB_SHA" --arg pkg "$PKG" --arg name "$NAME" '{
+            tag_name: $tag, ref: $ref, name: ("rifpatch " + $tag),
+            description: ("Morphe patch bundle for RIF is fun 5.6.22 (" + $tag + "). Primary release: https://github.com/nullfieldloop/rifpatch/releases/tag/" + $tag),
+            assets: {links: [
+              {name: $name, url: ($pkg + "/" + $name), link_type: "package"},
+              {name: "patches-list.json", url: ($pkg + "/patches-list.json"), link_type: "other"}
+            ]}
+          }' > gitlab-release.json
+          curl -fsS -X POST -H "PRIVATE-TOKEN: ${GITLAB_TOKEN}" -H "Content-Type: application/json" \
+            --data @gitlab-release.json "${API}/releases" > /dev/null
