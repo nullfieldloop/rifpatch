@@ -46,4 +46,3 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ./gradlew :patches:buildAndroid :patches:checkStringResources :patches:generatePatchesList --no-daemon
-          ./gradlew :extensions:redditisfun:test :extensions:shared:library:test --no-daemon

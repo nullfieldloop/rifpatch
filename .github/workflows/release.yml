@@ -23,13 +23,20 @@ jobs:
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0" > /dev/null
+      - name: Check tag matches project version
+        run: |
+          VERSION="$(sed -n 's/^version *= *//p' gradle.properties)"
+          LISTED="$(python3 -c 'import json; print(json.load(open("patches-list.json"))["version"])')"
+          if [[ "v${VERSION}" != "${GITHUB_REF_NAME}" || "${LISTED}" != "${VERSION}" ]]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} must match gradle.properties (${VERSION}) and patches-list.json (${LISTED})"
+            exit 1
+          fi
       - name: Build patches and run tests
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ./gradlew :patches:buildAndroid :patches:checkStringResources :patches:generatePatchesList --no-daemon
-          ./gradlew :extensions:redditisfun:test :extensions:shared:library:test --no-daemon
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

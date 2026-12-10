@@ -6,7 +6,9 @@
 
 package app.morphe.extension.shared.settings;
 
+import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.math.BigInteger;
@@ -18,8 +20,8 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.requests.Requester;
 
 final class PatchedditRelease {
-    private static final String MANIFEST =
-            "https://gitlab.com/nullfieldloop/rifpatch/-/raw/%s/patches-bundle.json";
+    private static final String RELEASES =
+            "https://api.github.com/repos/nullfieldloop/rifpatch/releases?per_page=30";
     private static final Pattern VERSION = Pattern.compile(
             "^v?(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)"
                     + "(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?"
@@ -28,38 +30,50 @@ final class PatchedditRelease {
     private PatchedditRelease() {}
 
     static String latest(String installed) throws IOException {
-        String latest = fetch(new URL(String.format(java.util.Locale.ROOT, MANIFEST, "main")));
-        if (isPreRelease(installed)) {
-            String development = fetch(new URL(String.format(java.util.Locale.ROOT, MANIFEST, "dev")));
-            if (compare(development, latest) > 0) latest = development;
-        }
-        return latest;
+        return latest(new URL(RELEASES), isPreRelease(installed));
     }
 
-    static String fetch(URL url) throws IOException {
+    /**
+     * Returns the highest published release tag. Pre-releases are only considered
+     * when the installed bundle is itself a pre-release.
+     */
+    static String latest(URL url, boolean includePreReleases) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
         connection.setConnectTimeout(5000);
         connection.setReadTimeout(5000);
         connection.setUseCaches(false);
         connection.setRequestProperty("User-Agent", "rifpatch");
-        connection.setRequestProperty("Accept", "application/json");
+        connection.setRequestProperty("Accept", "application/vnd.github+json");
         try {
             int status = connection.getResponseCode();
             if (status != HttpURLConnection.HTTP_OK) {
-                throw new IOException("Patcheddit release check returned HTTP " + status);
+                throw new IOException("GitHub release check returned HTTP " + status);
             }
-            String version = Requester.parseJSONObject(connection).getString("version");
-            try {
-                parsed(version);
-            } catch (IllegalArgumentException failure) {
-                throw new IOException("Invalid Patcheddit release version", failure);
-            }
-            return version;
+            return select(Requester.parseJSONArray(connection), includePreReleases);
         } catch (JSONException failure) {
-            throw new IOException("Invalid Patcheddit release manifest", failure);
+            throw new IOException("Invalid GitHub release response", failure);
         } finally {
             connection.disconnect();
         }
+    }
+
+    static String select(JSONArray releases, boolean includePreReleases) throws JSONException, IOException {
+        String latest = null;
+        for (int index = 0; index < releases.length(); index++) {
+            JSONObject release = releases.getJSONObject(index);
+            if (release.optBoolean("draft", false)) continue;
+            String tag = release.getString("tag_name");
+            boolean pre;
+            try {
+                pre = isPreRelease(tag);
+            } catch (IllegalArgumentException ignored) {
+                continue;
+            }
+            if (pre && !includePreReleases) continue;
+            if (latest == null || compare(tag, latest) > 0) latest = tag;
+        }
+        if (latest == null) throw new IOException("No published GitHub release was found");
+        return latest.startsWith("v") ? latest.substring(1) : latest;
     }
 
     static boolean isPreRelease(String version) {
