@@ -25,4 +25,4 @@
   `./gradlew :patches:buildAndroid :patches:checkStringResources :patches:generatePatchesList :patches:test --no-daemon`
 - Use SemVer tags:
   - Minor bump (`v1.X.0-dev.N`) for new features; patch bump (`v1.X.Y-dev.N`) for bugfix-only pre-releases.
-  - Promote to a stable tag (`v1.X.0`) and publish `patches-1.X.0.mpp` + `patches-list.json` on GitHub Releases (via `.github/workflows/release.yml`) only after verification passes; GitLab only mirrors the tag.
+  - Promote to a stable tag (`v1.X.0`) and publish `patches-1.X.0.mpp` + `patches-list.json` on GitHub Releases (via `.github/workflows/release.yml`) only after verification passes; the same workflow then uploads both files to the GitLab package registry and creates a matching GitLab Release.
