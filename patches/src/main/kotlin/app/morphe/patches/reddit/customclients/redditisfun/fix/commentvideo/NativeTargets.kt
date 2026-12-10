@@ -6,8 +6,7 @@
 
 package app.morphe.patches.reddit.customclients.redditisfun.fix.commentvideo
 
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
@@ -32,9 +31,9 @@ internal data class RifCommentVideoTargets(
 internal fun resolveRifCommentVideoTargets(definitions: List<ClassDef>): RifCommentVideoTargets {
     val error = "Unsupported RIF 5.6.22 native comment-video integration."
     val classes = definitions.associateBy { it.type }
-    val free = resolveRifNativeSku(definitions) == RifNativeSku.FREE
-    val prefix = if (free) "Lj2/" else "Lk2/"
-    val listener = if (free) "Lv1/y;" else "Lw1/y;"
+    requireRifFree(definitions)
+    val prefix = "Lj2/"
+    val listener = "Lv1/y;"
     fun method(owner: String, name: String, parameters: List<String>, returns: String): Method =
         classes[owner]?.methods?.singleOrNull {
             it.name == name && it.parameterTypes.map(CharSequence::toString) == parameters && it.returnType == returns
@@ -65,9 +64,9 @@ internal fun resolveRifCommentVideoTargets(definitions: List<ClassDef>): RifComm
         }) { error }
         return set
     }
-    val dash = setter(if (free) "k" else "l", if (free) "c" else "a", "Ljava/lang/String;", "dash_url")
-    val hls = setter(if (free) "o" else "p", if (free) "h" else "g", "Ljava/lang/String;", "hls_url")
-    val gif = setter(if (free) "r" else "t", if (free) "j" else "k", "Z", "is_gif")
+    val dash = setter("k", "c", "Ljava/lang/String;", "dash_url")
+    val hls = setter("o", "h", "Ljava/lang/String;", "hls_url")
+    val gif = setter("r", "j", "Z", "is_gif")
     val constructor = method(VIDEO, "<init>", emptyList(), "V")
     require(AccessFlags.PUBLIC.isSet(constructor.accessFlags)) { error }
     val callbacks = listOf("a" to "h0", "c" to "f0").map { (family, callbackName) ->

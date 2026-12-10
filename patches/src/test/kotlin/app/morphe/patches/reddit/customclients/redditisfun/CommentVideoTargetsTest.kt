@@ -27,21 +27,18 @@ class CommentVideoTargetsTest {
     }
 
     @Test
-    fun bindsBothPostResolutionPathsAndNativeVideoSettersInEachSku() {
-        for ((environment, prefix) in listOf("RIF_FREE_APK" to "Lj2/", "RIF_PLATINUM_APK" to "Lk2/")) {
-            val targets = resolveRifCommentVideoTargets(stock(environment))
-            assertEquals(listOf("${prefix}a\$b;", "${prefix}c\$b;"),
-                targets.callbacks.map { it.method.definingClass })
-            assertEquals(listOf("h0", "f0"), targets.callbacks.map { it.method.name })
-            assertEquals(if (environment == "RIF_FREE_APK") listOf("k", "o", "r") else listOf("l", "p", "t"),
-                listOf(targets.dashSetter, targets.hlsSetter, targets.gifSetter).map { it.name })
-        }
+    fun bindsBothPostResolutionPathsAndNativeVideoSetters() {
+        val targets = resolveRifCommentVideoTargets(stock("RIF_FREE_APK"))
+        assertEquals(listOf("Lj2/a\$b;", "Lj2/c\$b;"), targets.callbacks.map { it.method.definingClass })
+        assertEquals(listOf("h0", "f0"), targets.callbacks.map { it.method.name })
+        assertEquals(listOf("k", "o", "r"),
+            listOf(targets.dashSetter, targets.hlsSetter, targets.gifSetter).map { it.name })
     }
 
     @Test
     fun rejectsMissingVideoTypesAndChangedSetterDispatch() {
-        for (environment in listOf("RIF_FREE_APK", "RIF_PLATINUM_APK")) {
-            val original = stock(environment)
+        run {
+            val original = stock("RIF_FREE_APK")
             val targets = resolveRifCommentVideoTargets(original)
             val owner = targets.dashSetter.definingClass
             assertFailsWith<IllegalStateException> {

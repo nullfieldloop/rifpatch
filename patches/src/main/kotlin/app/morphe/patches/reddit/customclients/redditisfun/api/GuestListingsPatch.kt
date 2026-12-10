@@ -12,8 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.reddit.customclients.AppCompatibility
 import app.morphe.patches.reddit.customclients.ExtensionPatches
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import app.morphe.patches.reddit.customclients.wrapMorpheHook
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -29,8 +28,8 @@ internal val guestListingsPatch = patch {
     dependsOn(ExtensionPatches.RIF)
 
     execute {
-        val free = resolveRifNativeSku(buildList { classDefForEach(::add) }) == RifNativeSku.FREE
-        val prefix = if (free) "Lh3/" else "Li3/"
+        requireRifFree(buildList { classDefForEach(::add) })
+        val prefix = "Lh3/"
         val base = mutableClassDefBy("${prefix}c;")
         val get = mutableClassDefBy("${prefix}g;")
         val account = base.methods.single {

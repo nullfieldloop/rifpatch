@@ -18,8 +18,7 @@ import app.morphe.patches.reddit.customclients.currentMethod
 import app.morphe.patches.reddit.customclients.morpheBytecodePatch
 import app.morphe.patches.reddit.customclients.parameterWords
 import app.morphe.patches.reddit.customclients.redditisfun.api.imgurAlbumsPatch
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.RifNativeSku
-import app.morphe.patches.reddit.customclients.redditisfun.bindings.resolveRifNativeSku
+import app.morphe.patches.reddit.customclients.redditisfun.bindings.requireRifFree
 import app.morphe.patches.reddit.customclients.redditisfun.fix.commentvideo.fixCommentVideoLinksPatch
 import app.morphe.patches.reddit.customclients.wrapMorpheHook
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -55,7 +54,7 @@ val inlineMediaPatch = morpheBytecodePatch(
 
     execute {
         val classes = buildList { classDefForEach(::add) }.associateBy { it.type }
-        val free = resolveRifNativeSku(classes.values.toList()) == RifNativeSku.FREE
+        requireRifFree(classes.values.toList())
         val error = "Unsupported RIF 5.6.22 inline media integration."
         fun method(owner: String, name: String, parameters: List<String>, returns: String): Method =
             classes[owner]?.methods?.singleOrNull {
@@ -63,15 +62,15 @@ val inlineMediaPatch = morpheBytecodePatch(
             }?.also { require(!AccessFlags.STATIC.isSet(it.accessFlags)) { error } }
                 ?: throw IllegalArgumentException(error)
 
-        val feed = if (free) "e5" else "f5"
-        val comment = if (free) "n2" else "o2"
-        val threadBody = if (free) "C0" else "F0"
-        val commentBody = if (free) "c0" else "g0"
+        val feed = "e5"
+        val comment = "n2"
+        val threadBody = "C0"
+        val commentBody = "c0"
         val thread = "Lcom/andrewshu/android/reddit/things/objects/ThreadThing;"
         val thing = "Lcom/andrewshu/android/reddit/things/objects/CommentThing;"
         val fragment = "Landroidx/fragment/app/Fragment;"
         val bodyMethods = listOf(
-            Triple(method("L$feed/g;", "p", listOf("L$feed/h;", thread, "L${if (free) "b5" else "c5"}/r0;"), "V"),
+            Triple(method("L$feed/g;", "p", listOf("L$feed/h;", thread, "Lb5/r0;"), "V"),
                 method(thread, threadBody, emptyList(), CHAR_SEQUENCE), 1),
             Triple(method("L$feed/u;", "o", listOf("L$feed/z;", thread), "V"),
                 method(thread, threadBody, emptyList(), CHAR_SEQUENCE), 2),
@@ -99,18 +98,18 @@ val inlineMediaPatch = morpheBytecodePatch(
             }
         }
 
-        val player = if (free) "Lv7/e3;" else "Lu7/l3;"
-        val exo = if (free) "Lv7/s;" else "Lu7/z;"
+        val player = "Lv7/e3;"
+        val exo = "Lv7/s;"
         val builder = exo.dropLast(1) + "\$b;"
-        val renderers = if (free) "Lv7/m;" else "Lu7/t;"
-        val rendererInterface = if (free) "Lv7/r3;" else "Lu7/y3;"
-        val source = if (free) "Lx8/u;" else "Lw8/u;"
-        val item = if (free) "Lv7/x1;" else "Lu7/e2;"
+        val renderers = "Lv7/m;"
+        val rendererInterface = "Lv7/r3;"
+        val source = "Lx8/u;"
+        val item = "Lv7/x1;"
         val itemBuilder = item.dropLast(1) + "\$c;"
-        val data = if (free) "Lr9/m\$a;" else "Lq9/m\$a;"
-        val http = if (free) "Lb8/a\$b;" else "La8/a\$b;"
-        val dataFactory = if (free) "Lr9/u\$a;" else "Lq9/u\$a;"
-        val progressive = if (free) "Lx8/i0\$b;" else "Lw8/i0\$b;"
+        val data = "Lr9/m\$a;"
+        val http = "Lb8/a\$b;"
+        val dataFactory = "Lr9/u\$a;"
+        val progressive = "Lx8/i0\$b;"
         val texture = "Landroid/view/TextureView;"
         require(AccessFlags.INTERFACE.isSet(classes.getValue(player).accessFlags) &&
                 player in classes.getValue(exo).interfaces) { error }
@@ -160,12 +159,12 @@ val inlineMediaPatch = morpheBytecodePatch(
             :progressive
             new-instance v3, $progressive
             ${call(progressive, "<init>", listOf(data), "V").format("{v3, v2}")}
-            ${call(progressive, "b", listOf(item), if (free) "Lx8/i0;" else "Lw8/i0;").format("{v3, v0}")}
+            ${call(progressive, "b", listOf(item), "Lx8/i0;").format("{v3, v0}")}
             move-result-object v0
             :source_ready
-            ${call(exo, if (free) "L" else "I", listOf(source), "V").format("{v1, v0}")}
-            ${call(player, if (free) "Y" else "b0", listOf(texture), "V").format("{v1, p1}")}
-            ${call(player, if (free) "a" else "d", emptyList(), "V").format("{v1}")}
+            ${call(exo, "L", listOf(source), "V").format("{v1, v0}")}
+            ${call(player, "Y", listOf(texture), "V").format("{v1, p1}")}
+            ${call(player, "a", emptyList(), "V").format("{v1}")}
             return-object v1
         """)
         bridge("controls", body = """
@@ -215,9 +214,9 @@ val inlineMediaPatch = morpheBytecodePatch(
             return-void
         """)
         for ((name, native, type) in listOf(
-            Triple("play", if (free) "y" else "D", "Z"),
-            Triple("repeat", if (free) "M" else "P", "I"),
-            Triple("seek", if (free) "u" else "y", "J"),
+            Triple("play", "y", "Z"),
+            Triple("repeat", "M", "I"),
+            Triple("seek", "u", "J"),
         )) bridge(name, 2, """
             check-cast p0, $player
             ${call(player, native, listOf(type), "V").format(if (type == "J") "{p0, p1, p2}" else "{p0, p1}")}
@@ -225,14 +224,14 @@ val inlineMediaPatch = morpheBytecodePatch(
         """)
         bridge("release", body = """
             check-cast p0, $player
-            ${call(player, if (free) "release" else "a", emptyList(), "V").format("{p0}")}
+            ${call(player, "release", emptyList(), "V").format("{p0}")}
             return-void
         """)
         for ((name, native, type) in listOf(
-            Triple("position", if (free) "getCurrentPosition" else "e0", "J"),
-            Triple("repeat", if (free) "Q" else "T", "I"),
-            Triple("state", if (free) "D" else "H", "I"),
-            Triple("playing", if (free) "i" else "m", "Z"),
+            Triple("position", "getCurrentPosition", "J"),
+            Triple("repeat", "Q", "I"),
+            Triple("state", "D", "I"),
+            Triple("playing", "i", "Z"),
         )) bridge(name, 1, """
             check-cast p0, $player
             ${call(player, native, emptyList(), type).format("{p0}")}
@@ -241,7 +240,7 @@ val inlineMediaPatch = morpheBytecodePatch(
         """)
         bridge("failed", body = """
             check-cast p0, $player
-            ${call(player, if (free) "x" else "C", emptyList(), if (free) "Lv7/a3;" else "Lu7/h3;").format("{p0}")}
+            ${call(player, "x", emptyList(), "Lv7/a3;").format("{p0}")}
             move-result-object v0
             if-eqz v0, :no_error
             const/4 v0, 0x1
@@ -251,11 +250,11 @@ val inlineMediaPatch = morpheBytecodePatch(
             return v0
         """)
 
-        val nativeVideo = if (free) "Lv1/k0;" else "Lw1/k0;"
-        val baseVideo = if (free) "Lv1/k;" else "Lw1/k;"
-        val playerField = if (free) "T0" else "Q0"
-        val uriField = if (free) "p0" else "m0"
-        val initialize = method(nativeVideo, if (free) "X6" else "M6", emptyList(), "V")
+        val nativeVideo = "Lv1/k0;"
+        val baseVideo = "Lv1/k;"
+        val playerField = "T0"
+        val uriField = "p0"
+        val initialize = method(nativeVideo, "X6", emptyList(), "V")
         require(classes.getValue(nativeVideo).fields.single { it.name == playerField }.type == exo &&
                 classes.getValue(baseVideo).fields.single { it.name == uriField }.type == URI &&
                 initialize.implementation!!.instructions.any {

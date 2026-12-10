@@ -131,7 +131,7 @@ public final class OpenMediaLinks {
         });
     }
 
-    // Rewritten with the verified free/Platinum browser router types.
+    // Rewritten with the verified RIF 5.6.22 browser router types.
     private static void openNative(Uri image, String display, String thread, String title, boolean nsfw,
                                    Object whitelist, Object fragments, Context context, Object source) {}
 }

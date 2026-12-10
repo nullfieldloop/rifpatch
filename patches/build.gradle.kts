@@ -197,7 +197,7 @@ sourceSets.main {
 tasks {
     test {
         useJUnit()
-        for (name in listOf("RIF_FREE_APK", "RIF_PLATINUM_APK")) {
+        for (name in listOf("RIF_FREE_APK")) {
             val path = providers.environmentVariable(name).orNull
             inputs.property(name, path.orEmpty())
             if (path != null) {

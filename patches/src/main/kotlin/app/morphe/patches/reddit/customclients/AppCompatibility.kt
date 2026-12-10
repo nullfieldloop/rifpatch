@@ -16,12 +16,5 @@ object AppCompatibility {
             targets = listOf(AppTarget(version = "5.6.22")),
         )
 
-    internal val RedditIsFun = arrayOf(
-        RedditIsFunFree,
-        Compatibility(
-            name = "rif is fun golden platinum",
-            packageName = "com.andrewshu.android.redditdonation",
-            targets = listOf(AppTarget(version = "5.6.22")),
-        ),
-    )
+    internal val RedditIsFun = arrayOf(RedditIsFunFree)
 }

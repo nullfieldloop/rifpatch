@@ -48,7 +48,7 @@ internal fun MethodReference.sameMethod(other: MethodReference) =
 // Follow native call/model relationships: free and paid APKs use different obfuscated names.
 internal fun resolveRedgifsTargets(definitions: List<ClassDef>): RedgifsNativeTargets {
     val error = "Unsupported or ambiguous RIF Redgifs integration. " +
-            "Use an unmodified RIF 5.6.22 free or Golden Platinum APK."
+            "Use an unmodified RIF is fun 5.6.22 (free) APK."
     val classes = definitions.associateBy { it.type }
     val methods = definitions.flatMap { it.methods }
     fun <T> Collection<T>.only(): T {

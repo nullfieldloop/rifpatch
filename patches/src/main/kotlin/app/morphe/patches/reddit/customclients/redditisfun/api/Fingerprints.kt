@@ -78,7 +78,7 @@ internal fun resolveImgurTargets(classes: Iterable<ClassDef>): ImgurNativeTarget
                 ))
     }
     val error = "Unsupported or ambiguous RIF Imgur integration. " +
-            "Use an unmodified RIF 5.6.22 free or Golden Platinum APK."
+            "Use an unmodified RIF is fun 5.6.22 (free) APK."
     require(builders.size == 1 && thumbnails.size == 2
             && thumbnails.map { it.definingClass }.distinct().size == 1
             && thumbnails.count { "gallery" in it.strings() } == 1) { error }
