@@ -45,7 +45,7 @@ final class MorpheAboutDialog {
     private enum Page { ABOUT, CREDITS, LICENSES, NOTICE }
 
     private static final String TAG = "RifpatchAbout";
-    private static final String REPOSITORY = "https://gitlab.com/nullfieldloop/rifpatch";
+    private static final String REPOSITORY = "https://github.com/nullfieldloop/rifpatch";
     private static final int BLUE = 0xFF1E5AA8;
     private static final int TEAL = 0xFF00AFAE;
 

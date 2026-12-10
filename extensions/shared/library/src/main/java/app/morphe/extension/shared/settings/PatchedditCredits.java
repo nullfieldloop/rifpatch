@@ -21,7 +21,7 @@ import java.util.List;
 import app.morphe.extension.shared.requests.Requester;
 
 final class PatchedditCredits {
-    static final String CONTRIBUTORS = "https://gitlab.com/nullfieldloop/rifpatch/-/graphs/main";
+    static final String CONTRIBUTORS = "https://github.com/nullfieldloop/rifpatch/graphs/contributors";
 
     static final class Contributor {
         final String login;
@@ -50,7 +50,7 @@ final class PatchedditCredits {
     private PatchedditCredits() {}
 
     static List<Contributor> contributors() throws IOException {
-        return contributors(new URL("https://gitlab.com/api/v4/projects/nullfieldloop%2Frifpatch/repository/contributors"));
+        return contributors(new URL("https://api.github.com/repos/nullfieldloop/rifpatch/contributors"));
     }
 
     static List<Contributor> contributors(URL endpoint) throws IOException {

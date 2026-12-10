@@ -42,7 +42,6 @@ This document tracks every runtime, Gradle plugin, direct library dependency, an
 | `python:3.12-alpine` | `check-components` inventory drift check |
 | `aquasec/trivy:latest` | `vulnerability-scan` CVE & dependency scanner |
 | `eclipse-temurin:17-jdk` | `build-and-verify` Gradle & Android SDK build |
-| `registry.gitlab.com/gitlab-org/release-cli:latest` | `publish-release` GitLab Release creation |
 
 ## Local Vulnerability Audit
 

@@ -11,10 +11,10 @@ patches {
     about {
         name = "rifpatch"
         description = "Morphe Patches for RIF is fun 5.6.22"
-        source = "https://gitlab.com/nullfieldloop/rifpatch"
+        source = "https://github.com/nullfieldloop/rifpatch"
         author = "nullfieldloop"
-        contact = "https://gitlab.com/nullfieldloop/rifpatch/-/issues"
-        website = "https://gitlab.com/nullfieldloop/rifpatch"
+        contact = "https://github.com/nullfieldloop/rifpatch/issues"
+        website = "https://github.com/nullfieldloop/rifpatch"
         license = "GPLv3 with Section 7 attribution terms (derived from wchill/patcheddit). See LICENSE and NOTICE."
     }
 }
